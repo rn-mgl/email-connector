@@ -1,8 +1,8 @@
-import AppError from "#errors/AppError.js";
+import AppError from "@src/errors/AppError.js";
 import type {
   EnvelopeContent,
   TransportConfig,
-} from "#interfaces/email-interface.js";
+} from "@src/interfaces/email-interface.js";
 
 export const getTransportConfig = (): TransportConfig => {
   const host = process.env.SMTP_HOST;
