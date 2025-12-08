@@ -15,13 +15,14 @@
     "exactOptionalPropertyTypes": true,
 
     // Recommended Options
+    "declaration": true,
     "strict": true,
     "isolatedModules": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
     "allowSyntheticDefaultImports": true,
     "allowImportingTsExtensions": true,
-    "noEmit": true,
+    "emitDeclarationOnly": true,
     "esModuleInterop": true,
     "resolveJsonModule": true
   },
