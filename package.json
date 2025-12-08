@@ -4,9 +4,18 @@
   "description": "email connector",
   "main": "dist/server.js",
   "type": "module",
+  "imports": {
+    "#src/*": "./src/*",
+    "#controllers/*": "./src/controllers/*",
+    "#errors/*": "./src/errors/*",
+    "#middlewares/*": "./src/middlewares/*",
+    "#routers/*": "./src/routers/*",
+    "#services/*": "./src/services/*",
+    "#utils/*": "./src/utils/*"
+  },
   "scripts": {
     "build": "tsc",
-    "start": "ls -l && node dist/server.js",
+    "start": "node dist/server.js",
     "dev": "nodemon",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
