@@ -12,7 +12,7 @@ export const getTransportConfig = (): TransportConfig => {
 
   if (!host || !port || !user || !pass) {
     throw new AppError(
-      "Missing required email configuration. Please check your environment variables: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS"
+      "Missing required email configuration. Please check your environment variables: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS",
     );
   }
 
@@ -30,7 +30,7 @@ export const getTransportConfig = (): TransportConfig => {
 export const validateEnvelope = (envelope: unknown): EnvelopeContent => {
   if (typeof envelope !== "object" || envelope === null) {
     throw new AppError(
-      `Invalid envelope type. Required is object ${typeof envelope} given.`
+      `Invalid envelope type. Required is object ${typeof envelope} given.`,
     );
   }
 
@@ -41,7 +41,7 @@ export const validateEnvelope = (envelope: unknown): EnvelopeContent => {
     !("html" in envelope)
   ) {
     throw new AppError(
-      `Invalid parameters given. Ensure 'to', 'source', 'subject', 'html' are set.`
+      `Invalid parameters given. Ensure 'to', 'source', 'subject', 'html' are set.`,
     );
   }
 
@@ -51,18 +51,21 @@ export const validateEnvelope = (envelope: unknown): EnvelopeContent => {
   const html = envelope?.html;
 
   if (
-    typeof to !== "string" ||
-    (Array.isArray(to) &&
-      to.every((recipient) => typeof recipient === "string"))
+    typeof to !== "string" &&
+    !(
+      Array.isArray(to) &&
+      to.length > 0 &&
+      to.every((recipient) => typeof recipient === "string")
+    )
   ) {
     throw new AppError(
-      `Invalid parameters given. Ensure 'to' is a string or an array of strings.`
+      `Invalid parameters given. Ensure 'to' is a string or an array of strings.`,
     );
   }
 
   if (typeof subject !== "string") {
     throw new AppError(
-      `Invalid parameters given. Ensure 'subject' is a string.`
+      `Invalid parameters given. Ensure 'subject' is a string.`,
     );
   }
 
@@ -72,7 +75,7 @@ export const validateEnvelope = (envelope: unknown): EnvelopeContent => {
 
   if (typeof source !== "string") {
     throw new AppError(
-      `Invalid parameters given. Ensure 'source' is a string.`
+      `Invalid parameters given. Ensure 'source' is a string.`,
     );
   }
 
