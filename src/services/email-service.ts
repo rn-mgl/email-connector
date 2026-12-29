@@ -1,4 +1,4 @@
-import { getTransportConfig } from "#src/utils/email-utils.ts";
+import { getTransportConfig } from "#utils/email-utils.ts";
 import { Resend } from "resend";
 
 let transporter: Resend | null = null;
