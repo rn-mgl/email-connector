@@ -1,15 +1,9 @@
 export interface TransportConfig {
-  host: string;
-  port: number;
-  secure: boolean;
-  auth: {
-    user: string;
-    pass: string;
-  };
+  RESEND_API_KEY: string;
 }
 
 export interface EnvelopeContent {
-  to: string | string[];
+  to: string[];
   from: string;
   subject: string;
   html: string;

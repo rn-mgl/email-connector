@@ -5,25 +5,16 @@ import type {
 } from "#interfaces/email-interface.js";
 
 export const getTransportConfig = (): TransportConfig => {
-  const host = process.env.SMTP_HOST;
-  const port = process.env.SMTP_PORT;
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
+  const RESEND_API_KEY = process.env.RESEND_API_KEY;
 
-  if (!host || !port || !user || !pass) {
+  if (!RESEND_API_KEY) {
     throw new AppError(
-      "Missing required email configuration. Please check your environment variables: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS",
+      "Missing required email configuration. Please check your environment variables: RESEND_API_KEY",
     );
   }
 
   return {
-    host,
-    port: parseInt(port),
-    secure: true,
-    auth: {
-      user,
-      pass,
-    },
+    RESEND_API_KEY,
   };
 };
 
@@ -50,13 +41,14 @@ export const validateEnvelope = (envelope: unknown): EnvelopeContent => {
   const subject = envelope?.subject;
   const html = envelope?.html;
 
+  const recipients: unknown[] = (Array.isArray(to) ? to : [to]).filter(
+    (recipient) =>
+      typeof recipient === "string" ? recipient.trim() : recipient,
+  );
+
   if (
-    typeof to !== "string" &&
-    !(
-      Array.isArray(to) &&
-      to.length > 0 &&
-      to.every((recipient) => typeof recipient === "string")
-    )
+    recipients.length === 0 ||
+    !recipients.every((recipient) => typeof recipient === "string")
   ) {
     throw new AppError(
       `Invalid parameters given. Ensure 'to' is a string or an array of strings.`,
@@ -86,9 +78,9 @@ export const validateEnvelope = (envelope: unknown): EnvelopeContent => {
   }
 
   return {
-    to,
+    to: recipients,
     subject,
     html,
-    from: "no-reply@rltn.space",
+    from: String(process.env.FROM),
   };
 };

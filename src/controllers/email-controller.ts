@@ -9,11 +9,9 @@ export const handleEmail = async (req: Request, res: Response) => {
 
   const transporter = getTransporter();
 
-  const email = await transporter.sendMail(details);
+  const email = await transporter.emails.send(details);
 
   return res.json({
-    response: email.response,
-    accepted: email.accepted,
-    rejected: email.rejected,
+    email,
   });
 };
